@@ -1,0 +1,5 @@
+CODE,DESCRIPTION,CATEGORY,EFFECTIVE_FROM_DATE,EFFECTIVE_TO_DATE,LOAD_DTML
+"001","Example Code One","Category A","2023-01-01",,2023-01-01
+"002","Example Code Two","Category A","2023-01-01",,2023-01-01
+"003","Example Code Three","Category B","2023-06-15",,2023-06-15
+"004","Example Code Four","Category B","2023-06-15",,2023-06-15

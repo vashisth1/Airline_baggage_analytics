@@ -1,0 +1,34 @@
+# Ref: https://docs.getdbt.com/reference/dbt_project.yml
+# This is a public template for Data Vault 2.0 implementations using AutomateDV
+name: 'data_vault_template'
+version: '1.0.0'
+config-version: 2
+require-dbt-version: ">=1.5.0"
+profile: 'dev_enterprise'
+
+# Project-level configurations
+models:
+  +on_schema_change: "sync_all_columns"
+  # Tags for model organization and execution
+  data_vault_template:
+    RAW_VAULT:
+      +schema: data_vault
+      +materialized: incremental
+    STAGE:
+      +schema: data_vault
+      +materialized: view
+    TEST:
+      +schema: data_vault
+      +materialized: table
+
+# Enable dbt artifacts for monitoring and reporting
+on-run-end:
+  - "{{ dbt_artifacts.upload_results(results) }}"
+
+# Seed configurations for reference data
+seeds:
+  data_vault_template:
+    +enabled: true
+    +schema: data_vault
+    +tags: reference_seed
+    +full_refresh: true

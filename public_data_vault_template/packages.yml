@@ -1,0 +1,17 @@
+# dbt packages required for Data Vault 2.0 implementation
+packages:
+  # AutomateDV: Data Vault 2.0 framework for dbt
+  # Provides macros for HUB, SAT, LINK, REF, and PIT tables
+  - package: Datavault-UK/automate_dv
+    version: 0.11.0
+    # Docs: https://github.com/Datavault-UK/automate_dv
+
+  # dbt artifacts: Enables tracking, logging, and exposure management
+  - package: brooklyn-data/dbt_artifacts
+    version: 2.6.2
+    # Docs: https://github.com/brooklyn-data/dbt_artifacts
+
+  # Elementary: Data testing and monitoring for dbt
+  - package: elementary-data/elementary
+    version: 0.8.0
+    # Docs: https://docs.elementary-data.com
