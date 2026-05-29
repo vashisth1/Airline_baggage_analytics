@@ -1,0 +1,54 @@
+# dbt profiles configuration for Snowflake
+# This file should be placed in ~/.dbt/profiles.yml or specified via profiles-dir flag
+# Environment variables should be set in env.sh or env.bat before running dbt commands
+
+# Default profile for Airflow execution (private key authentication)
+dev_enterprise:
+  target: all
+  outputs:
+    all:
+      type: snowflake
+      account: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_ACCOUNT') }}"
+      authenticator: "{{ env_var('DBT_ENV_AUTHENTICATOR','snowflake') }}"
+      user: "{{ env_var('DBT_ENV_SECRET_USER') }}"
+      role: "{{ env_var('DBT_ENV_SECRET_ROLE') }}"
+      private_key_path: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PASSPHRASE') }}"
+      warehouse: "{{ env_var('DBT_ENV_WAREHOUSE') }}"
+      database: "{{ env_var('DBT_ENV_DATABASE') }}"
+      schema: RAW_TRANSFORM
+      threads: 5
+
+# SSO Profile for local development
+# Usage: dbt run --profile dev_enterprise_sso
+# Requires: Run env.bat or env.sh first to set environment variables
+dev_enterprise_sso:
+  target: all
+  outputs:
+    all:
+      type: snowflake
+      account: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_ACCOUNT') }}"
+      authenticator: "{{ env_var('DBT_ENV_AUTHENTICATOR','externalbrowser') }}"
+      user: "{{ env_var('DBT_ENV_SECRET_USER') }}"
+      role: "{{ env_var('DBT_ENV_SECRET_ROLE') }}"
+      warehouse: "{{ env_var('DBT_ENV_WAREHOUSE') }}"
+      database: "{{ env_var('DBT_ENV_DATABASE') }}"
+      schema: RAW_TRANSFORM
+      threads: 5
+
+# Elementary profile for monitoring and testing
+elementary:
+  target: all
+  outputs:
+    all:
+      type: snowflake
+      account: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_ACCOUNT') }}"
+      authenticator: "{{ env_var('DBT_ENV_AUTHENTICATOR','snowflake') }}"
+      user: "{{ env_var('DBT_ENV_SECRET_USER') }}"
+      role: "{{ env_var('DBT_ENV_SECRET_ROLE') }}"
+      private_key_path: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PASSPHRASE') }}"
+      warehouse: "{{ env_var('DBT_ENV_WAREHOUSE') }}"
+      database: "{{ env_var('DBT_ENV_DATABASE') }}"
+      schema: elementary
+      threads: 5

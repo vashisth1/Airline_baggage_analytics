@@ -1,0 +1,5 @@
+STATUS_CODE,STATUS_DESCRIPTION,LOAD_DTML
+"A","Active","2023-01-01"
+"I","Inactive","2023-01-01"
+"P","Pending","2023-01-01"
+"X","Excluded","2023-01-01"

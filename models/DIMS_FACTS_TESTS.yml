@@ -1,0 +1,188 @@
+models:
+  - name: DIM_EXAMPLE
+    description: |
+      Slowly Changing Dimension (Type 2) for core business entities.
+      Tracks all changes to entity attributes with effective dates.
+      
+      Grain: One row per unique entity version
+      Update Frequency: Incremental (only new/changed records)
+      Materialization: Incremental table
+      
+      Use Cases:
+        - Join with fact tables for dimensional context
+        - Historical analysis (what changed when)
+        - Point-in-time reporting
+        - Audit and compliance tracking
+    columns:
+      - name: EXAMPLE_ID
+        description: Surrogate key (unique identifier for each row)
+        tests:
+          - not_null
+          - unique
+      - name: EXAMPLE_IDENTIFIER
+        description: Business key from source system
+        tests:
+          - not_null
+      - name: EXAMPLE_HK
+        description: Hash key from data vault hub
+        tests:
+          - not_null
+      - name: SCD1_HASHDIFF
+        description: Hash of SCD1 columns (overwritten on change)
+        tests:
+          - not_null
+      - name: SCD2_HASHDIFF
+        description: Hash of SCD2 columns (new row on change)
+        tests:
+          - not_null
+      - name: DIM_BEGIN_DTML
+        description: When this version became effective
+        tests:
+          - not_null
+      - name: DIM_END_DTML
+        description: When this version ended (9999-12-31 = current)
+        tests:
+          - not_null
+      - name: LOAD_DTML
+        description: When record was first loaded
+        tests:
+          - not_null
+      - name: UPDATE_DTML
+        description: When record was last updated
+      - name: DIM_REC_SRC
+        description: Source system that provided this record
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DEFAULT_RECORD', 'OPERATIONAL_SYSTEM']
+
+  - name: DIM_DATE
+    description: |
+      Conformed date dimension for time-based analysis.
+      Pre-computed attributes for performance in large joins.
+      
+      Grain: One row per calendar day
+      Coverage: 2018-01-01 to 5 years in future
+      Update Frequency: Static (built once, rarely changes)
+      Materialization: Table (for performance)
+      
+      Use Cases:
+        - Join with fact tables on date columns
+        - Time-based aggregations and reports
+        - Fiscal period analysis
+        - Holiday/weekend indicators
+    columns:
+      - name: DATE_DT
+        description: The actual date value
+        tests:
+          - not_null
+          - unique
+      - name: DATE_NAME
+        description: Date as string (YYYY-MM-DD)
+      - name: DAY_OF_WEEK
+        description: Day of week (1=Sunday, 7=Saturday)
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6, 7]
+      - name: DAY_OF_WEEK_NAME
+        description: Day name (Monday, Tuesday, etc.)
+        tests:
+          - accepted_values:
+              values: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+      - name: WEEKDAY_WEEKEND
+        description: Weekend vs Weekday indicator
+        tests:
+          - accepted_values:
+              values: ['Weekend', 'Weekday']
+      - name: CALENDAR_YEAR
+        description: Year (2018-2030)
+      - name: CALENDAR_YEAR_MONTH
+        description: Year-month (YYYY-MM) for grouping
+      - name: CALENDAR_YEAR_QTR
+        description: Year-quarter (YYYY-Q#) for grouping
+      - name: MONTH_OF_YEAR
+        description: Month number (1-12)
+      - name: MONTH_NAME
+        description: Month name (January, February, etc.)
+      - name: DAY_OF_MONTH
+        description: Day of month (1-31)
+      - name: DAY_OF_YEAR
+        description: Day of year (1-366)
+      - name: CALENDAR_QUARTER_OF_YEAR
+        description: Quarter (1-4)
+
+  - name: FACT_EXAMPLE
+    description: |
+      Core fact table for business events/transactions.
+      Tracks individual events with links to all relevant dimensions.
+      
+      Grain: One row per business event (e.g., activity, transaction)
+      Update Frequency: Incremental (only new events)
+      Materialization: Incremental table
+      
+      Use Cases:
+        - Event analysis and reporting
+        - Operational dashboards
+        - Time-series analysis
+        - Performance metrics
+    columns:
+      - name: TAG_ID
+        description: Foreign key to TAG dimension
+        tests:
+          - not_null
+          - relationships:
+              to: ref('DIM_TAG')
+              field: TAG_ID
+      - name: EVENT_DATE_UTC
+        description: Event date in UTC timezone
+      - name: EVENT_TIME_OF_DAY_UTC
+        description: Event time in UTC timezone
+      - name: EVENT_DATE_LOCAL
+        description: Event date in local timezone
+      - name: EVENT_TIME_OF_DAY_LOCAL
+        description: Event time in local timezone
+      - name: ACTIVITY_ID
+        description: Foreign key to ACTIVITY dimension
+      - name: LOCATION_ID
+        description: Foreign key to LOCATION dimension
+      - name: AGENT_ID
+        description: Foreign key to AGENT dimension
+      - name: DEVICE_ID
+        description: Foreign key to DEVICE dimension (scanner, printer)
+      - name: STATUS_ID
+        description: Foreign key to STATUS dimension
+      - name: EXAMPLE_EVENT_ID
+        description: Composite key for deduplication
+        tests:
+          - unique
+      - name: FACT_REC_SRC
+        description: Source system for this record
+        tests:
+          - not_null
+      - name: DAG_RUN_ID
+        description: ETL run identifier (dbt/Airflow)
+
+  - name: V_STG_FACT_EXAMPLE
+    description: |
+      Staging view for fact table loading.
+      Transforms raw data vault tables into fact table grain.
+      
+      Responsibilities:
+        - Join HUBS and SATELLITES from data vault
+        - Enrich with dimension lookups
+        - Apply business logic
+        - Handle date/time transformations
+        - Clean and filter data
+      
+      Materialized as VIEW (not table) to minimize storage
+    columns:
+      - name: BAG_TAG_ID
+        description: Bag tag identifier from dimension
+      - name: EVENT_DATE_UTC
+        description: Event date (UTC)
+      - name: ACTIVITY_ID
+        description: Activity type ID
+      - name: LOCATION_ID
+        description: Processing location ID
+      - name: AGENT_ID
+        description: Agent/handler ID

@@ -1,0 +1,23 @@
+{#- Custom Snowflake schema macro
+Implements custom schema naming conventions for Data Vault environments.
+Supports environment-specific schema naming patterns.
+#}
+
+{% macro generate_schema_name(custom_schema_name, node) -%}
+
+    {%- set default_schema = target.schema -%}
+    {%- if custom_schema_name is none -%}
+
+        {{ default_schema }}
+
+    {%- else -%}
+
+        {%- if target.name == 'dev' -%}
+            {{ custom_schema_name | trim }}
+        {%- else -%}
+            {{ custom_schema_name | trim }}
+        {%- endif -%}
+
+    {%- endif -%}
+
+{%- endmacro %}

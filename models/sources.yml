@@ -1,0 +1,44 @@
+# Source definitions for Data Vault template
+# Define raw data sources from operational systems and staging tables
+
+version: 2
+
+sources:
+  # Raw data source from operational system
+  - name: raw_operational_system
+    database: "{{ var('raw_database') }}"
+    schema: operational_schema
+    description: Raw data from source systems
+    tables:
+      - name: SOURCE_TABLE_EXAMPLE
+        description: Example source table from operational system
+        columns:
+          - name: ID
+            description: Primary identifier
+          - name: NAME
+            description: Record name
+          - name: LOAD_TIMESTAMP
+            description: Load timestamp
+
+  # Staging layer sources (preprocessed operational data)
+  - name: enterprise_staging
+    database: "{{ var('enterprise_database') }}"
+    schema: RAW_TRANSFORM
+    description: Staging tables created from raw data transformation
+    tables:
+      - name: STAGING_TABLE_EXAMPLE
+        description: Example staging table
+        columns:
+          - name: STAGING_ID
+            description: Staging identifier
+          - name: LOAD_DTML
+            description: Load date timestamp
+
+  # Data Vault layer sources (for downstream access)
+  - name: data_vault
+    database: "{{ var('enterprise_database') }}"
+    schema: DATA_VAULT
+    description: Data Vault 2.0 tables and views
+    tables:
+      - name: V_STG_LKP_EXAMPLE
+        description: Lookup view for downstream consumption

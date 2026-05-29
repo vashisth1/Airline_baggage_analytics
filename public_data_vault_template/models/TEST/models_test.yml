@@ -1,0 +1,111 @@
+models:
+  - name: HUB_EXAMPLE
+    description: Hub table for example entity
+    columns:
+      - name: HUB_EXAMPLE_HK
+        description: Surrogate hash key for the hub
+        tests:
+          - not_null
+          - unique
+      - name: BUSINESS_KEY_1
+        description: First business key
+        tests:
+          - not_null
+      - name: BUSINESS_KEY_2
+        description: Second business key
+        tests:
+          - not_null
+      - name: HUB_LOAD_DTML
+        description: Load date timestamp
+        tests:
+          - not_null
+      - name: HUB_RECORD_SOURCE
+        description: Record source system
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['OPERATIONAL_SYSTEM', 'BACKUP_SYSTEM']
+
+    # Custom tests
+    tests:
+      - dbt_utils.recency:
+          datepart: day
+          field: HUB_LOAD_DTML
+          interval: 7
+      - raw_vault_count_match:
+          rw_table: source('raw_operational_system', 'SOURCE_TABLE_EXAMPLE')
+          rw_criteria: 'count(*)'
+          rw_filter: 'WHERE ID IS NOT NULL'
+          rt_table: ref('HUB_EXAMPLE')
+          rt_filter: 'WHERE HUB_LOAD_DTML >= CURRENT_DATE - 1'
+          config:
+            tags: "hub_test"
+
+  - name: SAT_EXAMPLE_ATTRIBUTES
+    description: Satellite table for example attributes
+    columns:
+      - name: HUB_EXAMPLE_HK
+        description: Foreign key to HUB_EXAMPLE
+        tests:
+          - not_null
+          - relationships:
+              to: ref('HUB_EXAMPLE')
+              field: HUB_EXAMPLE_HK
+      - name: SAT_HASHDIFF
+        description: Hash of payload for change detection
+        tests:
+          - not_null
+      - name: ATTRIBUTE_1
+        description: First attribute
+      - name: ATTRIBUTE_2
+        description: Second attribute
+      - name: SAT_LOAD_DTML
+        description: Satellite load timestamp
+        tests:
+          - not_null
+      - name: SAT_RECORD_SOURCE
+        description: Source system for this version
+        tests:
+          - not_null
+
+  - name: REF_EXAMPLE_CODES
+    description: Reference table for example codes
+    columns:
+      - name: REF_EXAMPLE_HK
+        description: Surrogate key for reference
+        tests:
+          - not_null
+          - unique
+      - name: CODE
+        description: Reference code value
+        tests:
+          - not_null
+          - unique
+      - name: REF_LOAD_DTML
+        description: Load date timestamp
+
+  - name: V_STG_EXAMPLE_SOURCE
+    description: Staging view for source data
+    columns:
+      - name: BUSINESS_KEY_1
+        description: Business key 1
+        tests:
+          - not_null
+      - name: BUSINESS_KEY_2
+        description: Business key 2
+        tests:
+          - not_null
+
+  - name: V_STG_EXAMPLE_SATELLITE
+    description: Staging view for satellite attributes
+
+  - name: V_STG_REFERENCE_EXAMPLE
+    description: Staging view for reference codes
+
+  - name: TEST_EXAMPLE_MART
+    description: Example mart/test layer table for analytics
+    columns:
+      - name: HUB_EXAMPLE_HK
+        description: Hub key
+        tests:
+          - not_null

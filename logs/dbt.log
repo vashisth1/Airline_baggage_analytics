@@ -1,0 +1,58 @@
+[0m09:44:37.439271 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012956802180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012956800260>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012956C2E8D0>]}
+
+
+============================== 09:44:37.455062 | 77ce26e1-3d94-44ed-93d9-a6cb31a67803 ==============================
+[0m09:44:37.455062 [info ] [MainThread]: Running with dbt=1.10.0
+[0m09:44:37.456067 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'c:\\Install\\ha-enterprise\\airflow-workflows-enterprise-analytics\\public_data_vault_template', 'version_check': 'True', 'fail_fast': 'False', 'log_path': 'c:\\Install\\ha-enterprise\\airflow-workflows-enterprise-analytics\\public_data_vault_template\\logs', 'warn_error': 'None', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'introspect': 'True', 'static_parser': 'True', 'invocation_command': 'dbt ', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True'}
+[0m09:44:37.620563 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '77ce26e1-3d94-44ed-93d9-a6cb31a67803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000129588C6510>]}
+[0m09:44:37.654957 [debug] [MainThread]: Set downloads directory='C:\Users\DEEPAK~1\AppData\Local\Temp\dbt-downloads-1q98u6y1'
+[0m09:44:37.656481 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m09:44:38.186233 [debug] [MainThread]: Response from registry index: GET https://hub.getdbt.com/api/v1/index.json 200
+[0m09:44:38.188982 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/Datavault-UK/automate_dv.json
+[0m09:44:38.662687 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/Datavault-UK/automate_dv.json 200
+[0m09:44:38.671278 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/brooklyn-data/dbt_artifacts.json
+[0m09:44:39.143575 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/brooklyn-data/dbt_artifacts.json 200
+[0m09:44:39.147575 [error] [MainThread]: Encountered an error:
+Could not find a matching compatible version for package brooklyn-data/dbt_artifacts
+  Requested range: =2.6.2, =2.6.2
+  Compatible versions: ['0.1.0', '0.2.0', '0.2.1', '0.3.0', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.4.4', '0.5.0', '0.6.0', '0.7.0', '0.8.0', '1.0.0', '1.1.0', '1.1.1', '1.1.2', '1.2.0', '2.0.0', '2.1.0', '2.1.1', '2.2.0', '2.2.1', '2.2.2', '2.2.3', '2.3.0', '2.9.3', '2.10.0', '2.10.1']
+
+  Not shown: package versions incompatible with installed version of dbt-core
+  To include them, run 'dbt --no-version-check deps'
+[0m09:44:39.150571 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\cli\requires.py", line 161, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\cli\requires.py", line 111, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\cli\requires.py", line 237, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\cli\requires.py", line 285, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\cli\main.py", line 461, in deps
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\task\deps.py", line 215, in run
+    self.lock()
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\task\deps.py", line 187, in lock
+    resolved_deps = resolve_packages(packages, self.project, self.cli_vars)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\deps\resolver.py", line 131, in resolve_packages
+    target = final[package].resolved().fetch_metadata(project, renderer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Deepak_Vashisth\AppData\Roaming\Python\Python312\site-packages\dbt\deps\registry.py", line 124, in resolved
+    raise PackageVersionNotFoundError(
+dbt.exceptions.PackageVersionNotFoundError: Could not find a matching compatible version for package brooklyn-data/dbt_artifacts
+  Requested range: =2.6.2, =2.6.2
+  Compatible versions: ['0.1.0', '0.2.0', '0.2.1', '0.3.0', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.4.4', '0.5.0', '0.6.0', '0.7.0', '0.8.0', '1.0.0', '1.1.0', '1.1.1', '1.1.2', '1.2.0', '2.0.0', '2.1.0', '2.1.1', '2.2.0', '2.2.1', '2.2.2', '2.2.3', '2.3.0', '2.9.3', '2.10.0', '2.10.1']
+
+  Not shown: package versions incompatible with installed version of dbt-core
+  To include them, run 'dbt --no-version-check deps'
+
+[0m09:44:39.151571 [debug] [MainThread]: Command `cli deps` failed at 09:44:39.151571 after 1.86 seconds
+[0m09:44:39.152575 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000129565E3620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012956C2FF80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000129575B6960>]}
+[0m09:44:39.152575 [debug] [MainThread]: Flushing usage events
+[0m09:44:39.855628 [debug] [MainThread]: An error was encountered while trying to flush usage events
